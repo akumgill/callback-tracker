@@ -32,6 +32,9 @@ jobs:
       - name: Crawl DSCO
         if: github.event_name != 'push'
         run: python dsco_crawl.py
+      - name: Import Ballroom Comp Express
+        if: github.event_name != 'push'
+        run: python bce_import.py
 
       - name: Update ratings
         if: github.event_name != 'push'

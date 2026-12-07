@@ -12,6 +12,10 @@
 # Merge school names that are the same team; the first one is the name shown.
 # Different capitalizations of the same name merge automatically.
 #   school: Harvard University = Harvard
+#
+# Merge spellings of the same judge (as listed on different competitions' panels);
+# the first one is the name shown:
+#   judge: Brad Lowe = J. Bradford Lowe
 school: Harvard University = Harvard
 school: Brown University = Brown
 school: Brandeis University = Brandeis
@@ -24,3 +28,14 @@ school: Ohio State University = The Ohio State University
 school: University of Wisconsin-Madison = University of Wisconsin at Madison = University Wisconsin Madison
 school: University of California, Santa Cruz = university of california santa cruz
 school: Beau Monde Ballroom = Beau Monde
+
+# judges: nicknames and middle names of the same person (never on the same panel)
+judge: Brad Lowe = J. Bradford Lowe = J Bradford Lowe
+judge: Saori Kamiya DeSouza = Saori DeSouza
+judge: Janos Bogre = Jani Bogre
+judge: Stanislav Engelgardt = Stas Engelgardt
+judge: William Tong = Will Tong
+judge: Felix Reyes = Felix A Reyes
+judge: Jim Page = Jimmy Page = James Page
+judge: Oleksandra Basko = Sasha Basko
+judge: Ekaterina Wilder = Katusha Wilder

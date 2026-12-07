@@ -16,6 +16,7 @@ names.txt handles the rest (merging other spellings, splitting namesakes).
 Output, read by site/index.html:
     site/data/comps.json        list of competitions
     site/data/<comp>.json       per-competition results
+    site/data/judges/<comp>.json  every judge's marks, for the judges view
 
 Usage:
     python dsco_crawl.py             # new comps, plus re-checks of the last 30 days (daily job)
@@ -169,6 +170,8 @@ def name_rules():
         line = line.strip()
         if not line or line.startswith('#'):
             continue
+        if line.lower().startswith('judge:'):
+            continue  # judge_rules()
         if line.lower().startswith('school:'):
             names = [x.strip() for x in line[7:].split('=') if x.strip()]
             for n in names:
@@ -182,6 +185,18 @@ def name_rules():
             for n in names[1:]:
                 alias[fold(n)] = fold(names[0])
     return alias, shown, split, schools
+
+
+def judge_rules():
+    """names.txt 'judge: A = B' lines: folded spelling -> the judge's name as shown (A)."""
+    out = {}
+    path = os.path.join(HERE, 'names.txt')
+    for line in open(path) if os.path.exists(path) else []:
+        if line.strip().lower().startswith('judge:'):
+            names = [x.strip() for x in line.strip()[6:].split('=') if x.strip()]
+            for n in names:
+                out[fold(n)] = names[0]
+    return out
 
 
 def person_key(name, school, alias, split):
@@ -292,7 +307,8 @@ def as_list(x):
     return x or []
 
 
-def build_event(name, ev, marks, saved):
+def build_event(name, ev, marks, saved, officials=None):
+    officials = officials or {}  # judge id -> name
     # rounds/marks/saved are parallel lists, final first; drop rounds that were never run
     rounds, marks, saved_rounds = as_list(ev.get('rounds')), as_list(marks), as_list(saved)
     keep = [i for i, r in enumerate(rounds) if r.get('entries')]
@@ -381,10 +397,32 @@ def build_event(name, ev, marks, saved):
         couples.append([int(c) if c.isdigit() else c, e.get('leadName', ''), e.get('followName', ''),
                         e.get('affiliation', ''), place[c], recalls[c], final.get(c)])
     couples.sort(key=lambda r: r[4])
+
+    # every judge's marks, chronological like 'r', for site/data/judges/
+    panels = []
+    for i in chrono:
+        rm = marks[i] or {}
+        ids = sorted({j for d in dances for j in (rm.get(d) or {})}, key=lambda j: officials.get(j, j))
+        lists = {d: {j: [str(x) for x in as_list((rm.get(d) or {}).get(j))] for j in ids} for d in dances}
+        panels.append(judge_round([officials.get(j, j) for j in ids], i == 0, {
+            c: [[(lists[d][j].index(c) + 1 if c in lists[d][j] else None) if i == 0 else
+                 (None if j not in (rm.get(d) or {}) else int(c in lists[d][j])) for j in ids] for d in dances]
+            for c in entries[i]}))
     return {'n': name, 'lv': ev.get('eventLevel', ''), 'st': ev.get('style', ''), 'd': dances,
             'r': [rounds[i].get('roundName', '').replace(name, '').strip() for i in chrono], 'j': judges,
             # field size as DSCO's results page lists it: everyone in the first round
-            'N': len(rounds[-1]['entries']), 'c': couples}
+            'N': len(rounds[-1]['entries']), 'c': couples, 'jm': panels}
+
+
+def judge_round(names, final, marks):
+    """One round for site/data/judges/<comp>.json: {j: judge names, f: 1 for a final, m: {couple
+    number: one entry per dance}}. Per dance: recall rounds, a string with one character per judge
+    (1 recalled, 0 not, - no mark); finals, the list of places each judge gave (null: no mark)."""
+    out = {}
+    for c, per_dance in marks.items():
+        out[str(c)] = [row if final else ''.join('-' if x is None else str(int(bool(x))) for x in row)
+                       for row in per_dance]
+    return {'j': names, 'f': int(final), 'm': out}
 
 
 def crawl(key, db, project, hidden=frozenset()):
@@ -393,16 +431,18 @@ def crawl(key, db, project, hidden=frozenset()):
     base = {'key': key, 'name': meta.get('fullName') or key, 'date': start and start.isoformat(),
             'site': site_url(key, project)}
     if start and start > dt.date.today():  # no results before the comp; don't download its entries
-        return {**base, 'events': []}
+        return {**base, 'events': [], 'judges': {}}
     events = fb(db, 'events') or {}
     marks = fb(db, 'marks') or {}
     saved = fb(db, 'resultsSaved') or {}
+    officials = {k: ' '.join(str(v.get('name') or k).split()) if isinstance(v, dict) else k
+                 for k, v in (fb(db, 'competitionMetadata/officials') or {}).items()}
     out = []
     for name, ev in events.items():
         if not isinstance(ev, dict) or name not in marks:
             continue
         try:
-            e = build_event(name, ev, marks[name], saved.get(name))
+            e = build_event(name, ev, marks[name], saved.get(name), officials)
         except Exception as exc:  # one malformed event shouldn't sink the comp
             print(f'  ! {name}: {exc}', file=sys.stderr)
             continue
@@ -412,7 +452,8 @@ def crawl(key, db, project, hidden=frozenset()):
                     if fold(c[i]) in hidden:
                         c[i] = ''
             out.append(e)
-    return {**base, 'events': sorted(out, key=lambda e: e['n'])}
+    out.sort(key=lambda e: e['n'])
+    return {**base, 'events': out, 'judges': {e['n']: e.pop('jm') for e in out}}
 
 
 def main():
@@ -442,6 +483,7 @@ def main():
         except Exception as exc:
             print(f'{key}: skipped ({exc})', file=sys.stderr)
             continue
+        save_judges(key, data.pop('judges'))
         with open(os.path.join(OUT, f'{key}.json'), 'w') as f:
             json.dump(data, f, separators=(',', ':'))
         index[key] = {'key': key, 'name': data['name'], 'date': data['date'], 'site': data['site'],
@@ -453,6 +495,13 @@ def main():
     with open(index_path, 'w') as f:
         json.dump(comps_list, f, indent=1)
     build_people(comps_list)
+
+
+def save_judges(key, judges):
+    """site/data/judges/<comp>.json: {event name: [judge_round, ...]}, rounds in the order of 'r'."""
+    os.makedirs(os.path.join(OUT, 'judges'), exist_ok=True)
+    with open(os.path.join(OUT, 'judges', f'{key}.json'), 'w') as f:
+        json.dump(judges, f, separators=(',', ':'))
 
 
 def build_people(comps_list):
@@ -499,7 +548,7 @@ def build_people(comps_list):
     with open(os.path.join(OUT, 'people.json'), 'w') as f:
         json.dump(rows, f, separators=(',', ':'))
     with open(os.path.join(OUT, 'names.json'), 'w') as f:
-        json.dump({'alias': alias, 'split': split, 'school': {k: v for k, v in school_map.items()}},
+        json.dump({'alias': alias, 'split': split, 'school': {k: v for k, v in school_map.items()}, 'judge': judge_rules()},
                   f, separators=(',', ':'))
     with open(os.path.join(OUT, 'schools.json'), 'w') as f:
         json.dump({t: sorted(c) for t, c in sorted(teams.items())}, f, separators=(',', ':'))

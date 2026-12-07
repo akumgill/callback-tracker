@@ -128,8 +128,8 @@ footer .wrap { padding-block: 0 40px; color: var(--muted); font-size: 13px; disp
 <footer>
   <div class="wrap">
     <span id="coverage"></span>
-    <span>Results come from the public results pages of competitions run on DSCO. This page isn't affiliated with DSCO. Competitions scored elsewhere (O2CM, for example) aren't included.</span>
-    <span>For results publishers: Callback Tracker reads DSCO’s public results data once a day. It identifies itself as callback-tracker/1.0 with a link to <a href="https://github.com/akumgill/callback-tracker">this project</a>, follows robots.txt rules for <code>User-agent: callback-tracker</code>, and never signs in or reads registration records. To stop it, change how results are used, or have something removed, <a href="https://github.com/akumgill/callback-tracker/issues/new?template=correction.yml">open a request</a>.</span>
+    <span>Results come from the public results pages of competitions run on DSCO, and the college events of competitions run on Ballroom Comp Express. This page isn't affiliated with either. Competitions scored elsewhere (O2CM, for example) aren't included.</span>
+    <span>For results publishers: Callback Tracker reads public results once a week (DSCO’s results data; Ballroom Comp Express’s results pages, a few seconds apart). It identifies itself as callback-tracker/1.0 with a link to <a href="https://github.com/akumgill/callback-tracker">this project</a>, follows robots.txt rules for <code>User-agent: callback-tracker</code>, and never signs in or reads registration records. To stop it, change how results are used, or have something removed, <a href="https://github.com/akumgill/callback-tracker/issues/new?template=correction.yml">open a request</a>.</span>
     <span>Placement score = share of the other couples you finished ahead of, (couples − place) ÷ (couples − 1): 1st is 100%, last is 0%. YCN points follow the single-ladder table (Bronze → Championship): 1st/2nd/3rd earn 3/2/1 at the level, 6/4/2 one level down, and 7 below that; 4th–6th earn 1, 2 and 7 when there was a quarterfinal. Events need at least a semifinal.</span>
   </div>
 </footer>
@@ -156,7 +156,7 @@ const REPO = 'https://github.com/akumgill/callback-tracker';
 const RDYLGN = ['#a50026', '#d73027', '#f46d43', '#fdae61', '#fee08b', '#ffffbf', '#d9ef8b', '#a6d96a', '#66bd63', '#1a9850', '#006837']
   .map((c, i, a) => [i / (a.length - 1), c]);
 
-const state = { comps: [], people: [], names: { alias: {}, split: {} }, schools: {}, teams: [], files: {}, ratingFiles: {}, boards: null,
+const state = { comps: [], people: [], names: { alias: {}, split: {} }, schools: {}, teams: [], files: {}, ratingFiles: {}, judgeFiles: {}, judgeStyle: null, boards: null,
   view: 'person', person: null, aff: null, entries: [], team: null, teamEntries: [] };
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {
@@ -365,7 +365,7 @@ function render() {
   state.entries = entries;
   const app = $('#app');
   if (!entries.length) {
-    app.replaceChildren(el('p', { class: 'empty' }, `No DSCO results found for ${person[0]}.`));
+    app.replaceChildren(el('p', { class: 'empty' }, `No results found for ${person[0]}.`));
     return;
   }
 
@@ -418,10 +418,11 @@ function render() {
 
   const tables = el('section', {}, el('h2', {}, 'Results by competition'), ...compTables(entries));
 
-  app.replaceChildren(...[head, ratingSection(entries), pointsTable(entries), trend, grids, tables].filter(Boolean));
+  app.replaceChildren(...[head, ratingSection(entries), pointsTable(entries), trend, grids, judgeSection(entries), tables].filter(Boolean));
   drawRatings(entries);
   drawTrend(entries);
   drawHeat(entries);
+  drawJudges(entries);
 }
 
 // YCN points per style (rows) and syllabus level (columns); points count once per dance in the event
@@ -557,6 +558,128 @@ function drawRatings(entries) {
   }, { displayModeBar: false, responsive: true });
 }
 
+// ---------------------------------------------------------------- judges
+
+// every judge's marks for a comp: {event: [round: {j: judges, f: final?, m: {couple: per dance marks}}]}
+async function loadJudges(comp) {
+  state.judgeFiles[comp.key] ??= getJSON(`data/judges/${comp.key}.json`).catch(() => ({}));
+  return state.judgeFiles[comp.key];
+}
+
+// How each judge marked this dancer compared with the rest of the same panel, heat by heat. Each mark
+// gets a lean from -1 to +1: in a recall round, the judge's recall (1 or 0) minus the share of the other
+// judges who recalled the couple; in a final, the other judges' average place minus this judge's place,
+// over (couples - 1). A judge's lean is the average over their marks, times 100.
+async function judgeLeans(entries) {
+  const comps = [...new Set(entries.map(e => e.comp))];
+  const files = new Map(await Promise.all(comps.map(async c => [c, await loadJudges(c)])));
+  const judges = new Map();
+  for (const e of entries) {
+    const rounds = files.get(e.comp)?.[e.ev.n];
+    if (!rounds) continue;
+    rounds.forEach((r, k) => {
+      const row = r.m[String(e.num)];
+      if (!row || r.j.length < 2) return;
+      const finalists = Object.keys(r.m).length;
+      row.forEach((marks, d) => {
+        const vals = r.f ? marks : [...marks].map(ch => ch === '-' ? null : +ch);
+        vals.forEach((v, j) => {
+          if (v == null) return;
+          const others = vals.filter((x, i) => i !== j && x != null);
+          if (!others.length || (r.f && finalists < 2)) return;
+          const mean = others.reduce((s, x) => s + x, 0) / others.length;
+          const shown = state.names.judge?.[fold(r.j[j])] || r.j[j];
+          const key = fold(shown);
+          if (!judges.has(key)) judges.set(key, { names: new Map(), marks: [], heats: new Map(), comps: new Set(),
+            recalled: 0, recalls: 0, panelRecall: 0, place: 0, panelPlace: 0, finals: 0 });
+          const J = judges.get(key);
+          J.names.set(shown, (J.names.get(shown) || 0) + 1);
+          const lean = r.f ? (mean - v) / (finalists - 1) : v - mean;
+          J.marks.push(lean);
+          const heat = `${e.comp.key}|${e.ev.n}|${k}`;
+          J.heats.set(heat, [...(J.heats.get(heat) || []), lean]);
+          J.comps.add(e.comp.key);
+          if (r.f) { J.finals++; J.place += v; J.panelPlace += mean; }
+          else { J.recalls++; J.recalled += v; J.panelRecall += mean; }
+        });
+      });
+    });
+  }
+  return [...judges.values()].map(J => {
+    const name = [...J.names].sort((a, b) => b[1] - a[1])[0][0];
+    const lean = 100 * J.marks.reduce((s, x) => s + x, 0) / J.marks.length;
+    // uncertainty from heat-to-heat variation (marks in one heat move together)
+    const hs = [...J.heats.values()].map(ls => 100 * ls.reduce((s, x) => s + x, 0) / ls.length);
+    const m = hs.reduce((s, x) => s + x, 0) / hs.length;
+    const se = hs.length > 1 ? Math.sqrt(hs.reduce((s, x) => s + (x - m) ** 2, 0) / (hs.length - 1) / hs.length) : null;
+    return { name, lean, se, n: J.marks.length, heats: hs.length, comps: J.comps.size,
+      recalled: J.recalled, recalls: J.recalls, panelRecall: J.recalls ? J.panelRecall / J.recalls : null,
+      finals: J.finals, place: J.finals ? J.place / J.finals : null, panelPlace: J.finals ? J.panelPlace / J.finals : null };
+  }).sort((a, b) => b.lean - a.lean);
+}
+
+const JUDGE_MIN_HEATS = 3;
+
+function judgeSection(entries) {
+  const styles = STYLES.filter(st => entries.some(e => e.ev.st === st));
+  state.judgeStyle = styles.includes(state.judgeStyle) ? state.judgeStyle : null;
+  const chips = styles.length > 1 ? el('div', { class: 'chips', style: 'margin:8px 0' },
+    [null, ...styles].map(st => el('button', { class: 'chip', 'aria-pressed': String(state.judgeStyle === st),
+      onclick: ev => { state.judgeStyle = st; ev.target.parentNode.querySelectorAll('.chip').forEach(b =>
+        b.setAttribute('aria-pressed', String(b === ev.target))); drawJudges(entries); } }, st || 'All styles'))) : null;
+  return el('section', {},
+    el('h2', {}, 'Judges'),
+    el('p', { class: 'sub' }, 'How each judge marked you compared with the rest of the same panel in the same heats, so how well you danced that day cancels out. A lean above 0 means this judge recalled or placed you more favorably than the other judges did; below 0, less. Each recall counts 1 minus the share of the other judges who recalled you (or 0 minus it, for no recall); each final dance counts the other judges’ average place minus this judge’s place, over the couples in the final minus 1; the lean is their average, times 100. The lines show a likely range (± 2 standard errors across heats): a judge whose line crosses 0 may differ only by chance. This shows differences in marks, not why: a judge may simply value what you do more or less.'),
+    chips,
+    el('div', { id: 'judges' }, el('p', { class: 'status' }, 'Loading judges’ marks…')));
+}
+
+async function drawJudges(entries) {
+  const box = $('#judges');
+  if (!box) return;
+  const want = state.person;
+  const es = state.judgeStyle ? entries.filter(e => e.ev.st === state.judgeStyle) : entries;
+  const all = await judgeLeans(es);
+  if (state.person !== want || !$('#judges')) return;
+  const shown = all.filter(j => j.heats >= JUDGE_MIN_HEATS);
+  const few = all.length - shown.length;
+  if (!shown.length) {
+    box.replaceChildren(el('p', { class: 'empty' }, all.length ? `No judge has marked you in ${JUDGE_MIN_HEATS} or more heats${state.judgeStyle ? ' in ' + state.judgeStyle : ''} yet.` : 'No judges’ marks for these events.'));
+    return;
+  }
+  const plot = el('div', { class: 'panel' }, el('div', { id: 'judge-chart' }));
+  const pct = x => x == null ? '—' : `${Math.round(x * 100)}%`;
+  const table = el('div', { class: 'scroll', style: 'margin-top:12px' }, el('table', {},
+    el('thead', {}, el('tr', {}, ['Judge', 'Lean', 'Recalled you', 'Others recalled', 'Avg. place in finals', 'Heats', 'Comps'].map(h => el('th', {}, h)))),
+    el('tbody', {}, shown.map(j => el('tr', {},
+      el('td', {}, j.name),
+      el('td', { class: 'num' }, el('span', { class: j.lean - 2 * (j.se ?? Infinity) > 0 ? 'better' : j.lean + 2 * (j.se ?? Infinity) < 0 ? 'worse' : '' },
+        `${j.lean > 0 ? '+' : ''}${j.lean.toFixed(0)}`), j.se != null ? el('span', { class: 'sub' }, ` ±${(2 * j.se).toFixed(0)}`) : null),
+      el('td', { class: 'num' }, j.recalls ? `${j.recalled} of ${j.recalls} (${pct(j.recalled / j.recalls)})` : '—'),
+      el('td', { class: 'num' }, pct(j.panelRecall)),
+      el('td', { class: 'num' }, j.finals ? `${j.place.toFixed(1)} (others ${j.panelPlace.toFixed(1)})` : '—'),
+      el('td', { class: 'num' }, j.heats),
+      el('td', { class: 'num' }, j.comps))))));
+  box.replaceChildren(...[plot, table,
+    few ? el('p', { class: 'sub fine', style: 'margin-top:8px' }, `${few} more ${few === 1 ? 'judge has' : 'judges have'} marked you in fewer than ${JUDGE_MIN_HEATS} heats and ${few === 1 ? 'isn’t' : 'aren’t'} shown.`) : null].filter(Boolean));
+  const rows = [...shown].reverse();
+  const color = v => { const t = Math.max(0, Math.min(1, (v + 30) / 60)); return RDYLGN[Math.round(t * (RDYLGN.length - 1))][1]; };
+  Plotly.newPlot('judge-chart', [{
+    type: 'scatter', mode: 'markers', y: rows.map(j => j.name), x: rows.map(j => j.lean),
+    error_x: { type: 'data', array: rows.map(j => j.se != null ? 2 * j.se : 0), color: css('--muted'), thickness: 1.5, width: 3 },
+    marker: { size: rows.map(j => Math.max(7, Math.min(16, 4 + Math.sqrt(j.n) * 1.4))), color: rows.map(j => color(j.lean)), line: { color: css('--fg'), width: 0.5 } },
+    text: rows.map(j => `<b>${esc(j.name)}</b><br>lean ${j.lean > 0 ? '+' : ''}${j.lean.toFixed(0)}${j.se != null ? ` ± ${(2 * j.se).toFixed(0)}` : ''}` +
+      (j.recalls ? `<br>recalled you ${j.recalled} of ${j.recalls} (others ${pct(j.panelRecall)})` : '') +
+      (j.finals ? `<br>finals: placed you ${j.place.toFixed(1)} on average (others ${j.panelPlace.toFixed(1)})` : '') +
+      `<br>${j.heats} heats at ${j.comps} ${j.comps === 1 ? 'competition' : 'competitions'}`),
+    hovertemplate: '%{text}<extra></extra>',
+  }], {
+    ...plotTheme(), height: 60 + 20 * rows.length, margin: { l: 150, r: 16, t: 8, b: 40 },
+    xaxis: { gridcolor: css('--line'), zeroline: true, zerolinecolor: css('--muted'), title: { text: '← less favorable than the panel · more favorable →' } },
+    yaxis: { automargin: true, tickfont: { size: 12 }, showgrid: false },
+  }, { displayModeBar: false, responsive: true });
+}
+
 // ---------------------------------------------------------------- teams
 
 async function showTeam(team) {
@@ -590,7 +713,7 @@ async function teamEntries(team) {
 function renderTeam() {
   const team = state.team, entries = state.teamEntries, app = $('#app');
   if (!entries.length) {
-    app.replaceChildren(el('p', { class: 'empty' }, `No DSCO results found for ${team}.`));
+    app.replaceChildren(el('p', { class: 'empty' }, `No results found for ${team}.`));
     return;
   }
   const byKey = new Map(state.people.map(p => [p[3], p]));
@@ -784,7 +907,7 @@ function compTables(entries) {
     return el('div', { class: 'comp' },
       el('div', { class: 'comphead' },
         el('h3', {}, cleanComp(c.name)), el('span', { class: 'sub' }, fmtDate(es[0].date)),
-        el('a', { href: c.site, target: '_blank', rel: 'noopener' }, c.source === 'o2cm' ? 'O2CM results' : 'DSCO site')),
+        el('a', { href: c.site, target: '_blank', rel: 'noopener' }, c.source === 'o2cm' ? 'O2CM results' : c.source === 'bce' ? 'Ballroom Comp Express results' : 'DSCO site')),
       el('div', { class: 'scroll' }, el('table', {},
         el('thead', {}, el('tr', {}, ['Event', 'Partner', 'Place', 'Expected', 'Performance', 'Score', 'Judges’ marks by round'].map(h => el('th', {}, h)))),
         el('tbody', {}, es.sort((a, b) => a.ev.n.localeCompare(b.ev.n)).map(e => el('tr', {},

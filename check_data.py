@@ -46,8 +46,12 @@ def main():
             continue
         for ev in json.load(open(os.path.join(OUT, f'{c["key"]}.json')))['events']:
             places = [cp[4] for cp in ev['c']]
-            # a winner exists (min below 2 allows a shared 1st, e.g. 1.5) and every place is a number from 1 up
-            if not places or min(places) >= 2 or any(not isinstance(p, (int, float)) or p < 1 for p in places):
+            # every place is a number from 1 up, and a winner exists: 1st, or k couples tied for 1st sharing
+            # the average place (k + 1) / 2 (1.5 for two, 2 for three)
+            bad = not places or any(not isinstance(p, (int, float)) or p < 1 for p in places)
+            if not bad and min(places) != 1:
+                bad = places.count(min(places)) != 2 * min(places) - 1
+            if bad:
                 problems.append(f'{c["key"]} / {ev["n"]}: placements look wrong ({sorted(places)[:5]}...)')
             if len(ev['r']) != len(ev['j']) or any(len(cp[5]) != len(ev['r']) for cp in ev['c']):
                 problems.append(f'{c["key"]} / {ev["n"]}: rounds and marks don’t line up')

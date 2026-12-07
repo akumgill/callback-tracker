@@ -5,7 +5,7 @@
   "date": "2023-10-08",
   "site": "https://penn2023-8e69d.web.app",
   "events": 39,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "vss2023",
@@ -13,7 +13,7 @@
   "date": "2023-11-04",
   "site": "https://dsco-vss2023.web.app",
   "events": 64,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "holycross23",
@@ -21,7 +21,7 @@
   "date": "2024-02-18",
   "site": "https://dsco-holycross23.web.app",
   "events": 37,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "penn2024",
@@ -29,7 +29,7 @@
   "date": "2024-02-23",
   "site": "https://dsco-penn2024.web.app",
   "events": 49,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "bam2024",
@@ -37,7 +37,7 @@
   "date": "2024-03-30",
   "site": "https://dsco-bam2024.web.app",
   "events": 57,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "cmu24",
@@ -45,7 +45,7 @@
   "date": "2024-10-11",
   "site": "https://dsco-cmu24.web.app",
   "events": 52,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "rdf24",
@@ -53,7 +53,7 @@
   "date": "2024-10-19",
   "site": "https://dsco-rdf2024.web.app",
   "events": 57,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "vss24",
@@ -61,7 +61,7 @@
   "date": "2024-11-16",
   "site": "https://vss2024.web.app",
   "events": 74,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "psb25",
@@ -69,7 +69,7 @@
   "date": "2025-02-01",
   "site": "https://dsco-psb25.web.app",
   "events": 53,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "badc25",
@@ -77,7 +77,7 @@
   "date": "2025-02-15",
   "site": "https://dsco-badc25.web.app",
   "events": 68,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "holycross25",
@@ -85,7 +85,7 @@
   "date": "2025-02-22",
   "site": "https://dsco-holycross25.web.app",
   "events": 44,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "rutgers25",
@@ -93,7 +93,7 @@
   "date": "2025-03-01",
   "site": "https://dsco-rutgers.web.app",
   "events": 53,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "bing25",
@@ -101,7 +101,7 @@
   "date": "2025-03-22",
   "site": "https://dsco-bing25.web.app",
   "events": 50,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "umass25",
@@ -109,7 +109,7 @@
   "date": "2025-03-30",
   "site": "https://dsco-umass2025.web.app",
   "events": 57,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "bamjam2025",
@@ -117,7 +117,7 @@
   "date": "2025-04-05",
   "site": "https://dsco-bamjam2025.web.app",
   "events": 49,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "berkeley25",
@@ -125,7 +125,7 @@
   "date": "2025-05-03",
   "site": "https://dsco-berkeley25.web.app",
   "events": 135,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "cmu25",
@@ -133,7 +133,7 @@
   "date": "2025-10-10",
   "site": "https://dsco-cmu25.web.app",
   "events": 53,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "ecfb25",
@@ -141,7 +141,7 @@
   "date": "2025-10-11",
   "site": "https://dsco-ecfb25.web.app",
   "events": 55,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "harvard25",
@@ -149,7 +149,7 @@
   "date": "2025-10-19",
   "site": "https://dsco-harvardbeginners.web.app",
   "events": 42,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "rdf25",
@@ -157,7 +157,7 @@
   "date": "2025-10-25",
   "site": "https://dsco-rdf25.web.app",
   "events": 54,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "brown25",
@@ -165,7 +165,7 @@
   "date": "2025-10-26",
   "site": "https://dsco-brown25.web.app",
   "events": 52,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "umassfall25",
@@ -173,7 +173,7 @@
   "date": "2025-11-08",
   "site": "https://dsco-umassfall25.web.app",
   "events": 54,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "tufts25",
@@ -181,7 +181,7 @@
   "date": "2025-11-23",
   "site": "https://dsco-tufts25.web.app",
   "events": 51,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "princeton25",
@@ -189,7 +189,7 @@
   "date": "2025-12-07",
   "site": "https://dsco-princeton25.web.app",
   "events": 48,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "psusnowball26",
@@ -197,7 +197,7 @@
   "date": "2026-02-07",
   "site": "https://dsco-psusnowball26.web.app",
   "events": 58,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "wpi26",
@@ -205,7 +205,7 @@
   "date": "2026-02-07",
   "site": "https://dsco-wpi26.web.app",
   "events": 55,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "badc26",
@@ -213,7 +213,7 @@
   "date": "2026-02-14",
   "site": "https://dsco-badc26.web.app",
   "events": 53,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "cascadiaclassic26",
@@ -221,7 +221,7 @@
   "date": "2026-02-21",
   "site": "https://dsco-cascadiaclassic26.web.app",
   "events": 0,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "rutgers26",
@@ -229,7 +229,7 @@
   "date": "2026-03-07",
   "site": "https://dsco-rutgers26.web.app",
   "events": 52,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "bing26",
@@ -237,7 +237,7 @@
   "date": "2026-03-21",
   "site": "https://dsco-bing26.web.app",
   "events": 48,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "austinopen26",
@@ -245,7 +245,7 @@
   "date": "2026-04-10",
   "site": "https://dsco-austinopen26.web.app",
   "events": 0,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "bamjam26",
@@ -253,7 +253,7 @@
   "date": "2026-04-11",
   "site": "https://dsco-bamjam26.web.app",
   "events": 49,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "northeastern26",
@@ -261,7 +261,7 @@
   "date": "2026-04-12",
   "site": "https://dsco-northeastern26.web.app",
   "events": 46,
-  "fetched": "2026-10-27"
+  "fetched": "2026-12-07"
  },
  {
   "key": "cmu26",
@@ -269,7 +269,7 @@
   "date": "2026-10-10",
   "site": "https://dsco-cmu26.web.app",
   "events": 85,
-  "fetched": "2026-11-09"
+  "fetched": "2026-12-07"
  },
  {
   "key": "upennprelude26",
@@ -277,7 +277,7 @@
   "date": "2026-10-10",
   "site": "https://dsco-upennprelude26.web.app",
   "events": 53,
-  "fetched": "2026-11-09"
+  "fetched": "2026-12-07"
  },
  {
   "key": "harvard26",
@@ -285,7 +285,7 @@
   "date": "2026-10-24",
   "site": "https://dsco-harvard26.web.app",
   "events": 45,
-  "fetched": "2026-11-23"
+  "fetched": "2026-12-07"
  },
  {
   "key": "umass26",
@@ -293,6 +293,16 @@
   "date": "2026-11-07",
   "site": "https://dsco-umass26.web.app",
   "events": 47,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce239",
+  "name": "Dances with Owls 2026",
+  "date": "2026-11-20",
+  "site": "https://ballroomcompexpress.com/results.php?cid=239",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 66,
   "fetched": "2026-12-07"
  },
  {
