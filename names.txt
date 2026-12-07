@@ -39,3 +39,4 @@ judge: Felix Reyes = Felix A Reyes
 judge: Jim Page = Jimmy Page = James Page
 judge: Oleksandra Basko = Sasha Basko
 judge: Ekaterina Wilder = Katusha Wilder
+judge: Mercedes von Deck = Didi von Deck

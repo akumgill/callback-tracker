@@ -4,9 +4,11 @@
 Ballroom Comp Express (https://ballroomcompexpress.com) shows each competition's
 results at results.php?cid=<comp>, and each event's rounds, couples and every
 judge's marks at results.php?cid=<comp>&eid=<event> (as JSON inside the page).
-Its robots.txt allows these pages. This reads only Amateur Collegiate couple
-events in Standard, Latin, Smooth and Rhythm, and only competitions that have
-them. It identifies itself (USER_AGENT), waits DELAY seconds between requests,
+Its robots.txt allows these pages. This reads only college couple events in
+Standard, Latin, Smooth and Rhythm: Amateur events in a Collegiate division, or,
+at competitions with no Collegiate division, Amateur Adult events when the
+competition is only adult amateur couples (no Pro/Am, no youth or senior ages),
+as some college competitions label their events. It identifies itself (USER_AGENT), waits DELAY seconds between requests,
 caches every page it reads in .bce_cache, and stops at the first 403 or 429.
 
 The competition list (with dates) comes from BCE's home page, which lists about a
@@ -47,9 +49,20 @@ SETTLED_DAYS = 7     # ...unless they were read at least this long after the com
 
 STYLES = {'international standard': 'Standard', 'international latin': 'Latin',
           'american smooth': 'Smooth', 'american rhythm': 'Rhythm'}
-LEVELS = {'newcomer': 'Newcomer', 'bronze': 'Bronze', 'silver': 'Silver', 'gold': 'Gold',
-          'syllabus': 'Syllabus', 'novice': 'Novice', 'pre-champ': 'Prechamp', 'prechamp': 'Prechamp',
-          'pre-championship': 'Prechamp', 'championship': 'Championship', 'open': 'Open'}
+# level names vary: 'Silver', 'D-Class Silver', 'B Class Open (Pre-Champ)', 'Intermediate'...
+LEVEL_WORDS = [(r'mixed|gold bar|beginner\b|intermediate/advanced', None),
+               (r'pre-?champ', 'Prechamp'), (r'champ', 'Championship'), (r'novice', 'Novice'),
+               (r'pre-?bronze|newcomer', 'Newcomer'), (r'bronze', 'Bronze'), (r'silver', 'Silver'),
+               (r'gold', 'Gold'), (r'syllabus', 'Syllabus'), (r'^beginning$', 'Bronze'),
+               (r'^intermediate$', 'Silver'), (r'^advanced$', 'Gold'), (r'\bopen\b', 'Open')]
+
+
+def level_of(name):
+    for pattern, level in LEVEL_WORDS:
+        if re.search(pattern, name.lower().strip()):
+            return level
+    return None
+
 DANCES = {'waltz': 'Waltz', 'tango': 'Tango', 'viennese waltz': 'Viennese Waltz', 'foxtrot': 'Foxtrot',
           'quickstep': 'Quickstep', 'cha cha': 'ChaCha', 'chacha': 'ChaCha', 'samba': 'Samba',
           'rumba': 'Rumba', 'paso doble': 'Paso Doble', 'jive': 'Jive', 'east coast swing': 'Swing',
@@ -61,6 +74,8 @@ LETTERS = {'Standard': {'W': 'Waltz', 'T': 'Tango', 'V': 'Viennese Waltz', 'F': 
 MONTHS = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
                                       'september', 'october', 'november', 'december'], 1)}
 ANONYMOUS = {'anonymous dancer', 'anonymous', 'tba', 'tbd'}
+ADULT_AGES = {'adult', 'open', 'all ages'}
+MIN_ADULT_EVENTS = 8
 
 use_cache_only = False
 last_fetch = 0.0
@@ -192,19 +207,31 @@ def comp_events(cid, fresh):
     opts = {}
     for m in re.finditer(r'<select id="(\w+)-filter"[^>]*>(.*?)</select>', page, flags=re.S):
         opts[m.group(1)] = {v: clean(text_of(t)) for v, t in re.findall(r'<option value="(\d+)"[^>]*>(.*?)</option>', m.group(2), flags=re.S)}
+    # College comps usually call their division Collegiate. Some (William & Mary's, Georgia Tech's,
+    # Duke's...) call it Adult; count those when the comp is only adult amateur couples: no Pro/Am or
+    # professional events and no youth or senior ages.
+    ages = [a.lower() for a in opts.get('age', {}).values()]
+    has_college = any('colleg' in a for a in ages)
+    adult_only = not has_college and bool(ages) and all(a in ADULT_AGES for a in ages) and not any(
+        re.search(r'\bpro\b|pro[/-]am|professional|teacher', c.lower()) for c in opts.get('category', {}).values())
     events = []
     for m in re.finditer(r'<div class="event-entry ([^"]*)"><a href="\./results\.php\?cid=\d+&(?:amp;)?eid=(\d+)">(.*?)</a>', page, flags=re.S):
         classes, eid, label = m.groups()
         cls = dict(re.findall(r'([a-z]+)(\d+)', classes))
         category = opts.get('category', {}).get(cls.get('category'), '')
-        age = opts.get('age', {}).get(cls.get('age'), '')
+        age = opts.get('age', {}).get(cls.get('age'), '').lower()
         style = STYLES.get(opts.get('style', {}).get(cls.get('style'), '').lower())
-        level = LEVELS.get(opts.get('level', {}).get(cls.get('level'), '').lower())
-        if not (style and level and 'colleg' in age.lower() and category.lower() == 'amateur'):
+        level = level_of(opts.get('level', {}).get(cls.get('level'), ''))
+        college = 'colleg' in age or (adult_only and age in ADULT_AGES)
+        if not (style and level and college and category.lower() == 'amateur'):
             continue
         label = clean(text_of(label))
+        if re.search(r'(?i)critique|showcase|exhibition', label):  # feedback rounds, not placements
+            continue
         part = re.split(r'(?i)international standard|international latin|american smooth|american rhythm', label)[-1].strip()
         events.append((int(eid), level, style, part))
+    if adult_only and len(events) < MIN_ADULT_EVENTS:  # a social or swap night, not a college comp
+        events = []
     return title, events
 
 
@@ -219,8 +246,9 @@ def page_vars(page):
 
 
 def dance_names(part, style, n):
-    """The event's dances, from its name: 'Waltz', 'Cha Cha', or 'W/T/V/F/Q'."""
-    key = part.lower().strip()
+    """The event's dances, from its name: 'Waltz', 'Cha Cha', or 'W/T/V/F/Q' (notes in parentheses ignored)."""
+    part = re.sub(r'\(.*?\)', '', part).strip()
+    key = part.lower()
     if key in DANCES and n == 1:
         return [DANCES[key]]
     letters = [x.strip().upper() for x in part.split('/')]
