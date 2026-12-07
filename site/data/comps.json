@@ -293,7 +293,7 @@
   "date": "2026-11-07",
   "site": "https://dsco-umass26.web.app",
   "events": 47,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  },
  {
   "key": "tufts26",
@@ -301,23 +301,23 @@
   "date": "2026-11-21",
   "site": "https://dsco-tufts26.web.app",
   "events": 50,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  },
  {
   "key": "ecfb26",
   "name": "East Coast FireBall 2026",
   "date": "2026-12-05",
   "site": "https://dsco-ecfb26.web.app",
-  "events": 0,
-  "fetched": "2026-11-30"
+  "events": 69,
+  "fetched": "2026-12-07"
  },
  {
   "key": "terrier26",
   "name": "Terrier Ballroom Competition 2026",
   "date": "2026-12-06",
   "site": "https://dsco-terrier26.web.app",
-  "events": 0,
-  "fetched": "2026-11-30"
+  "events": 42,
+  "fetched": "2026-12-07"
  },
  {
   "key": "badc27",
@@ -325,7 +325,7 @@
   "date": "2027-02-20",
   "site": "https://dsco-badc27.web.app",
   "events": 0,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  },
  {
   "key": "brandeis26",
@@ -333,7 +333,7 @@
   "date": "2027-03-14",
   "site": "https://dsco-brandeis26.web.app",
   "events": 0,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  },
  {
   "key": "wpi27",
@@ -341,14 +341,14 @@
   "date": "2027-03-27",
   "site": "https://dsco-wpi27.web.app",
   "events": 0,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  },
  {
   "key": "northeastern27",
   "name": "Northeastern Ballroom Classic 2027",
-  "date": "2027-04-11",
+  "date": "2027-04-10",
   "site": "https://dsco-northeastern27.web.app",
   "events": 0,
-  "fetched": "2026-11-30"
+  "fetched": "2026-12-07"
  }
 ]
