@@ -11,6 +11,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read   # deploy-pages looks up the run's uploaded site bundle
 
 concurrency:
   group: pages
