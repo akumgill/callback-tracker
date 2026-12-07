@@ -361,13 +361,22 @@ function render() {
 
   const comps = new Set(entries.map(e => e.comp.key));
   const finals = entries.filter(e => e.final).length;
-  const best = Math.min(...entries.map(e => e.place));
   // highest syllabus level danced at the most recent competition
   const prog = entries.filter(e => PROGRESSION.includes(e.level));
   const lastComp = (prog.at(-1) || entries.at(-1)).comp;
   const latest = (prog.length ? prog : entries).filter(e => e.comp === lastComp)
     .sort((a, b) => PROGRESSION.indexOf(b.level) - PROGRESSION.indexOf(a.level))[0];
   const partners = [...new Set(entries.map(e => e.partner).filter(Boolean))];
+  // per level danced: best result (lowest place, then the bigger field) and finals made
+  const byLevel = LEVEL_ORDER.map(level => {
+    const es = entries.filter(e => e.level === level);
+    if (!es.length) return null;
+    const best = es.reduce((b, e) => e.place < b.place || (e.place === b.place && e.N > b.N) ? e : b);
+    return { level, best, finals: es.filter(e => e.final).length };
+  }).filter(Boolean);
+  const current = byLevel.find(l => l.level === latest.level) || byLevel.at(-1);
+  const others = byLevel.filter(l => l !== current);
+  const finalsBy = byLevel.filter(l => l.finals || l === current).map(l => `${l.level} ${l.finals}`);
 
   const head = el('section', { class: 'person' },
     el('div', { class: 'eyebrow' }, affs.length ? affs.flatMap((a, i) => [i ? ' · ' : '', teamLink(a)]) : 'Dancer'),
@@ -377,8 +386,9 @@ function render() {
     el('div', { class: 'stats' },
       stat(comps.size, comps.size === 1 ? 'competition' : 'competitions'),
       stat(entries.length, 'events'),
-      stat(finals, finals === 1 ? 'final' : 'finals'),
-      stat(ordinal(best), 'best placement'),
+      stat(finals, (finals === 1 ? 'final' : 'finals') + (byLevel.length > 1 ? ` · ${finalsBy.join(', ')}` : '')),
+      stat(ordinal(Math.round(current.best.place)), `best ${current.level} placement, of ${current.best.N} at ${shortComp(current.best.comp.name)}` +
+        (others.length ? ` · ${others.map(l => `${l.level} ${ordinal(Math.round(l.best.place))}`).join(', ')}` : '')),
       stat(latest.level, `level at ${shortComp(latest.comp.name)}`)),
     partners.length ? el('p', { class: 'sub' }, `Danced with ${partners.join(', ')}.`) : null,
     el('p', { class: 'sub fine' }, 'Something wrong, or want to be left out? ', correctionLink(person[0]), '.'),
