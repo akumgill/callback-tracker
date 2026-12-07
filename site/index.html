@@ -97,6 +97,8 @@ td .better { color: #1a9850; font-weight: 600; }
 td .worse { color: #d73027; }
 .fine { font-size: 13px; }
 .fine a, footer a, .team-link { color: var(--accent); }
+.person-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.person-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .eyebrow .team-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 details summary { cursor: pointer; color: var(--accent); white-space: nowrap; }
 ul.finals { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
@@ -332,6 +334,14 @@ const correctionLink = (subject, label = 'Request a correction or removal') => e
   target: '_blank', rel: 'noopener',
 }, label);
 
+// a dancer's name linked to their page, when we can tell who it is
+const nameLink = (name, school) => {
+  if (!name || !fold(name)) return '—';
+  const row = state.byKey.get(personKey(name, cleanSchool(school))) || state.byKey.get(personKey(name, ''));
+  return row ? el('a', { class: 'person-link', href: '#' + slug(row[0]),
+    onclick: ev => { ev.preventDefault(); showPerson(row); window.scrollTo(0, 0); } }, name) : name;
+};
+
 const teamLink = team => el('a', { class: 'team-link', href: '#team-' + slug(team),
   onclick: ev => { ev.preventDefault(); showTeam(team); } }, team);
 
@@ -366,7 +376,7 @@ function render() {
   const lastComp = (prog.at(-1) || entries.at(-1)).comp;
   const latest = (prog.length ? prog : entries).filter(e => e.comp === lastComp)
     .sort((a, b) => PROGRESSION.indexOf(b.level) - PROGRESSION.indexOf(a.level))[0];
-  const partners = [...new Set(entries.map(e => e.partner).filter(Boolean))];
+  const partners = [...new Map(entries.filter(e => e.partner).map(e => [fold(e.partner), e])).values()];
   // per level danced: best result (lowest place, then the bigger field) and finals made
   const byLevel = LEVEL_ORDER.map(level => {
     const es = entries.filter(e => e.level === level);
@@ -390,7 +400,7 @@ function render() {
       stat(ordinal(Math.round(current.best.place)), `best ${current.level} placement, of ${current.best.N} at ${shortComp(current.best.comp.name)}` +
         (others.length ? ` · ${others.map(l => `${l.level} ${ordinal(Math.round(l.best.place))}`).join(', ')}` : '')),
       stat(latest.level, `level at ${shortComp(latest.comp.name)}`)),
-    partners.length ? el('p', { class: 'sub' }, `Danced with ${partners.join(', ')}.`) : null,
+    partners.length ? el('p', { class: 'sub' }, 'Danced with ', partners.flatMap((e, i) => [i ? ', ' : '', nameLink(e.partner, e.aff)]), '.') : null,
     el('p', { class: 'sub fine' }, 'Something wrong, or want to be left out? ', correctionLink(person[0]), '.'),
   );
 
@@ -463,7 +473,15 @@ function pointsTable(entries) {
 const STYLE_COLORS = { Standard: '#2a78d6', Smooth: '#eb6834', Latin: '#1baf7a', Rhythm: '#c98500' };
 const fmtRating = r => Math.round(r).toLocaleString('en-US');
 // starting rating per level, as in ratings.py (START + LEVEL_STEP per level above Bronze)
-const LEVEL_BASES = [['Newcomer', 1100], ['Bronze', 1500], ['Silver', 1900], ['Gold', 2300], ['Novice', 2700]];
+// median rating of established active dancers at each level, pooled over the given styles
+function typicalRatings(styles, levels) {
+  const { provisional } = state.boards;
+  return levels.map(level => {
+    const r = styles.flatMap(st => (state.boards.styles[st] || [])
+      .filter(b => b[2] >= provisional && b[4] === level).map(b => b[1])).sort((a, b) => a - b);
+    return r.length ? [level, r[Math.floor(r.length / 2)]] : null;
+  }).filter(Boolean);
+}
 
 function ratingSection(entries) {
   if (!state.boards) return null;
@@ -488,7 +506,8 @@ function ratingSection(entries) {
       el('span', { class: 'eyebrow' }, st),
       el('b', {}, fmtRating(mine), isProvisional ? el('span', { class: 'chip-sm' }, 'provisional') : null),
       el('span', { class: 'sub' }, `${es.length} ${es.length === 1 ? 'event' : 'events'}, last ${fmtDate(latest.date)}`),
-      partner != null ? el('span', { class: 'sub' }, `With ${latest.partner}: partnership ${fmtRating((mine + partner) / 2)} (${latest.partner.split(' ')[0]} ${fmtRating(partner)})`) : null,
+      partner != null ? el('span', { class: 'sub' }, 'With ', nameLink(latest.partner, latest.aff),
+        `: partnership ${fmtRating((mine + partner) / 2)} (${latest.partner.split(' ')[0]} ${fmtRating(partner)})`) : null,
       !me ? el('span', { class: 'sub' }, 'Not active in the past year.')
         : isProvisional ? el('span', { class: 'sub' }, `Ranked after ${provisional} events.`)
         : [level && rank(peers) ? el('span', {}, `#${rank(peers)} of ${peers.length} active ${level} dancers`) : null,
@@ -497,7 +516,7 @@ function ratingSection(entries) {
   });
   return el('section', {},
     el('h2', {}, 'Rating ', el('span', { class: 'chip-sm' }, 'prototype')),
-    el('p', { class: 'sub' }, `Each event gives a couple a performance: the rating that explains how they placed against the field they faced, so beating a strong field counts for more. A dancer’s rating is the average of their performances, with each counting half as much after ${halfLife || 90} days, so recent results matter most and partners who dance together converge on the same rating. A partnership is the average of its two dancers. Each level is a stronger field, so a dancer’s first rating starts at their level’s base (dotted lines): Newcomer 1,100, Bronze 1,500, Silver 1,900, Gold 2,300. Ranks count dancers active in the past ${activeDays === 365 ? 'year' : activeDays + ' days'} with ${provisional}+ events, at the level of their latest event. Tested on 2026 events, it predicted finishing order better than average placement score (rank correlation 0.61 vs 0.51) and picked 74% of finalists.`),
+    el('p', { class: 'sub' }, `Each event gives a couple a performance: the rating that explains how they placed against the field they faced, so beating a strong field counts for more. A dancer’s rating is the average of their performances, with each counting half as much after ${halfLife || 90} days, so recent results matter most and partners who dance together converge on the same rating. A partnership is the average of its two dancers. Each level is a stronger field, so a dancer’s first rating starts at their level’s base (Newcomer 1,100, Bronze 1,500, Silver 1,900, Gold 2,300) and moves from there. On the chart, dotted lines mark the typical (median) rating of active dancers at each level. Ranks count dancers active in the past ${activeDays === 365 ? 'year' : activeDays + ' days'} with ${provisional}+ events, at the level of their latest event. Tested on 2026 events, it predicted finishing order better than average placement score (rank correlation 0.61 vs 0.51) and picked 74% of finalists.`),
     el('div', { class: 'stats' }, cards),
     el('div', { class: 'panel', style: 'margin-top:12px' }, el('div', { id: 'rating-chart' })));
 }
@@ -523,13 +542,18 @@ function drawRatings(entries) {
       hovertemplate: '%{text}<extra></extra>',
     };
   }).filter(Boolean);
+  // typical dancer at each level this dancer has danced, plus the next one up
+  const danced = PROGRESSION.filter(l => entries.some(e => e.level === l));
+  const levels = [...danced, PROGRESSION[PROGRESSION.indexOf(danced.at(-1)) + 1]].filter(Boolean);
+  const typical = typicalRatings(traces.map(t => t.name), levels);
   Plotly.newPlot(div, traces, {
     ...plotTheme(), height: 300, margin: { l: 52, r: 12, t: 10, b: 36 },
     legend: { orientation: 'h', y: 1.12 },
     xaxis: { gridcolor: css('--line'), tickformat: '%b %Y' },
     yaxis: { gridcolor: css('--line'), zeroline: false, title: { text: 'rating' } },
-    shapes: LEVEL_BASES.map(([, y]) => ({ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: y, y1: y, line: { color: css('--line'), width: 1, dash: 'dot' } })),
-    annotations: LEVEL_BASES.map(([name, y]) => ({ xref: 'paper', x: 1, xanchor: 'right', y, yanchor: 'bottom', text: name, showarrow: false, font: { size: 10, color: css('--muted') } })),
+    shapes: typical.map(([, y]) => ({ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: y, y1: y, line: { color: css('--muted'), width: 1, dash: 'dot' } })),
+    annotations: typical.map(([name, y]) => ({ xref: 'paper', x: 1, xanchor: 'right', y, yanchor: 'bottom',
+      text: `typical ${name} ${fmtRating(y)}`, showarrow: false, font: { size: 10, color: css('--muted') } })),
   }, { displayModeBar: false, responsive: true });
 }
 
@@ -617,7 +641,7 @@ function renderTeam() {
       el('td', { class: 'num' }, `${avg.toFixed(0)}%`),
       el('td', {}, finals.length ? el('details', {}, el('summary', {}, `${finals.length} ${finals.length === 1 ? 'final' : 'finals'}`),
         el('ul', { class: 'finals' }, finals.map(e => el('li', {}, el('b', {}, ordinal(e.place)), ' ',
-          el('span', { class: 'lvl', style: `background:${levelColor(e.level)}` }, e.level), e.ev.n.replace(e.level + ' ', ''), ' — ', e.partner))))
+          el('span', { class: 'lvl', style: `background:${levelColor(e.level)}` }, e.level), e.ev.n.replace(e.level + ' ', ''), ' — ', nameLink(e.lead, team), e.follow ? [' & ', nameLink(e.follow, team)] : null))))
         : el('span', { class: 'sub' }, 'none')));
   });
   const compTable = el('section', {}, el('h2', {}, 'Results by competition'),
@@ -766,7 +790,7 @@ function compTables(entries) {
         el('tbody', {}, es.sort((a, b) => a.ev.n.localeCompare(b.ev.n)).map(e => el('tr', {},
           el('td', {}, el('span', { class: 'lvl', style: `background:${levelColor(e.level)}` }, e.level),
             el('a', { href: e.ev.u || `${c.site}/results/${encodeURIComponent(e.ev.n)}`, target: '_blank', rel: 'noopener' }, e.ev.n.replace(e.level + ' ', ''))),
-          el('td', {}, el('span', { class: 'bib' }, e.num), e.partner || '—'),
+          el('td', {}, el('span', { class: 'bib' }, e.num), nameLink(e.partner, e.aff)),
           el('td', { class: 'num' }, `${ordinal(e.place)} of ${e.N}`),
           el('td', { class: 'num' }, e.expected ? el('span', { class: e.place < e.expected - 1 ? 'better' : e.place > e.expected + 1 ? 'worse' : '',
             title: `Field strength ${e.field}` }, ordinal(Math.round(e.expected))) : '—'),
@@ -808,6 +832,7 @@ async function boot() {
     [state.comps, state.people, state.names, state.schools] = await Promise.all([getJSON('data/comps.json'), getJSON('data/people.json'),
       getJSON('data/names.json').catch(() => state.names), getJSON('data/schools.json').catch(() => ({}))]);
     state.boards = await getJSON('data/ratings/boards.json').catch(() => null);
+    state.byKey = new Map(state.people.map(p => [p[3], p]));
   } catch (e) {
     $('#status').textContent = 'The results index didn’t load. Reload the page to try again.';
     return;
