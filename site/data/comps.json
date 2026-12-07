@@ -296,6 +296,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce243",
+  "name": "Cougar Classic",
+  "date": "2026-11-07",
+  "site": "https://ballroomcompexpress.com/results.php?cid=243",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 72,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "bce239",
   "name": "Dances with Owls 2026",
   "date": "2026-11-20",
@@ -311,6 +321,16 @@
   "date": "2026-11-21",
   "site": "https://dsco-tufts26.web.app",
   "events": 50,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce246",
+  "name": "Chesapeake Challenge",
+  "date": "2026-11-21",
+  "site": "https://ballroomcompexpress.com/results.php?cid=246",
+  "source": "bce",
+  "place": "Williamsburg, VA",
+  "events": 39,
   "fetched": "2026-12-07"
  },
  {
