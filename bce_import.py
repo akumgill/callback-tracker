@@ -66,11 +66,20 @@ def level_of(name):
 DANCES = {'waltz': 'Waltz', 'tango': 'Tango', 'viennese waltz': 'Viennese Waltz', 'foxtrot': 'Foxtrot',
           'quickstep': 'Quickstep', 'cha cha': 'ChaCha', 'chacha': 'ChaCha', 'samba': 'Samba',
           'rumba': 'Rumba', 'paso doble': 'Paso Doble', 'jive': 'Jive', 'east coast swing': 'Swing',
-          'swing': 'Swing', 'bolero': 'Bolero', 'mambo': 'Mambo'}
+          'swing': 'Swing', 'bolero': 'Bolero', 'mambo': 'Mambo', 'merengue': 'Merengue'}
 LETTERS = {'Standard': {'W': 'Waltz', 'T': 'Tango', 'V': 'Viennese Waltz', 'F': 'Foxtrot', 'Q': 'Quickstep'},
            'Smooth': {'W': 'Waltz', 'T': 'Tango', 'F': 'Foxtrot', 'V': 'Viennese Waltz'},
            'Latin': {'C': 'ChaCha', 'S': 'Samba', 'R': 'Rumba', 'P': 'Paso Doble', 'J': 'Jive'},
            'Rhythm': {'C': 'ChaCha', 'R': 'Rumba', 'S': 'Swing', 'E': 'Swing', 'B': 'Bolero', 'M': 'Mambo'}}
+for _style, _extra in (('Standard', {'VW': 'Viennese Waltz'}), ('Smooth', {'VW': 'Viennese Waltz'}),
+                       ('Latin', {'CC': 'ChaCha', 'PD': 'Paso Doble'}),
+                       ('Rhythm', {'CC': 'ChaCha', 'ECS': 'Swing', 'SW': 'Swing'})):
+    LETTERS[_style].update(_extra)
+# BCE numbers dances the same way on every competition (checked against ~2,000 single-dance events,
+# whose names a few times disagree with the dance actually marked)
+DANCE_IDS = {'1': 'Waltz', '2': 'Tango', '3': 'Foxtrot', '4': 'Quickstep', '5': 'Viennese Waltz', '6': 'Samba',
+             '7': 'ChaCha', '8': 'Rumba', '9': 'Jive', '10': 'Paso Doble', '11': 'Swing', '12': 'Bolero',
+             '13': 'Mambo', '14': 'Swing', '17': 'Swing', '29': 'Swing'}
 MONTHS = {m: i for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
                                       'september', 'october', 'november', 'december'], 1)}
 ANONYMOUS = {'anonymous dancer', 'anonymous', 'tba', 'tbd'}
@@ -226,7 +235,7 @@ def comp_events(cid, fresh):
         if not (style and level and college and category.lower() == 'amateur'):
             continue
         label = clean(text_of(label))
-        if re.search(r'(?i)critique|showcase|exhibition', label):  # feedback rounds, not placements
+        if re.search(r'(?i)critique|showcase|exhibition|switch role|role swap', label):  # not regular placements
             continue
         part = re.split(r'(?i)international standard|international latin|american smooth|american rhythm', label)[-1].strip()
         events.append((int(eid), level, style, part))
@@ -247,7 +256,7 @@ def page_vars(page):
 
 def dance_names(part, style, n):
     """The event's dances, from its name: 'Waltz', 'Cha Cha', or 'W/T/V/F/Q' (notes in parentheses ignored)."""
-    part = re.sub(r'\(.*?\)', '', part).strip()
+    part = re.sub(r'(?i)\(.*?\)|\bqualifier\b', '', part).strip()
     key = part.lower()
     if key in DANCES and n == 1:
         return [DANCES[key]]
@@ -278,7 +287,9 @@ def build_event(cid, eid, level, style, part, page):
     if not rounds or not rounds[-1].get('final'):
         return None, None
     dance_ids = [str(x) for x in rounds[-1].get('dances') or []]
-    dances = dance_names(part, style, len(dance_ids)) or [f'Dance {i + 1}' for i in range(len(dance_ids))]
+    by_name = dance_names(part, style, len(dance_ids)) or []
+    dances = [DANCE_IDS.get(d) or (by_name[i] if i < len(by_name) else f'Dance {i + 1}')
+              for i, d in enumerate(dance_ids)]
     name_of = {str(k): f'{clean(j.get("fname"))} {clean(j.get("lname"))}'.strip() for k, j in judges.items()}
 
     def entrants(r):
@@ -335,6 +346,10 @@ def build_event(cid, eid, level, style, part, page):
                         school_of(d, 'leader') or school_of(d, 'follower'),
                         place[k], recalls[k], final_places.get(k)])
     couples.sort(key=lambda c: c[4])
+    # a results-entry slip (judges' marks left blank, a lone couple placed 2nd) leaves no winner: skip it
+    places = [c[4] for c in couples]
+    if places and min(places) != 1 and places.count(min(places)) != 2 * min(places) - 1:
+        raise ValueError(f'no winner in the saved placements {sorted(places)[:5]}')
     number = {k: str((dancers.get(k) or {}).get('number') or k) for k in everyone}
     first = rounds[0]
     ev = {'n': f'{level} {style} {part}'.strip(), 'lv': level, 'st': style, 'd': dances,

@@ -40,3 +40,52 @@ judge: Jim Page = Jimmy Page = James Page
 judge: Oleksandra Basko = Sasha Basko
 judge: Ekaterina Wilder = Katusha Wilder
 judge: Mercedes von Deck = Didi von Deck
+
+# Ballroom Comp Express lists clubs; merge them with their universities (as DSCO lists them)
+school: University of Texas at Austin = Texas Ballroom = TxB
+school: Texas A&M University = Texas A and M Ballroom Dance Association = TAMBDA = TAMDA
+school: University of Houston = Cougar Dancesport
+school: Rice University = Rice Ballroom Team
+school: Southern Methodist University = Mustang Ballroom = SMU- mustang ballroom
+school: Texas Tech University = Texas Tech Ballroom
+school: University of Arkansas = UARK Ballroom Dance Club
+school: Georgia Institute of Technology = Ballroom Dance Club at Georgia Tech
+school: Emory University = Emory Ballroom Dance Club = Emory Univeristy
+school: Mercer University = Mercer Ballroom Dance Club
+school: University of Alabama = Alabama Ballroom Dance Team = Alabama Ballroom = UA Collegiate Ballroom Competition Team = UA Ballroom Dance Team = University of Alabama Ballroom Dance Team
+school: University of South Carolina = Carolina Ballroom = Carolina Ballroom (UofSC) = UofSC = University of South Carolina Ballroom
+school: University of North Carolina at Chapel Hill = University of North Carolina = UNC = UNC Chapel Hill = UNC Ballroom = UNC Ballroom Team = UNC Ballroom Dance Team = UNC Ballroom Club Dance Team
+school: Duke University = Duke Club Ballroom Dance
+school: High Point University = High Point University Club Ballroom and Latin Dance
+school: College of William and Mary = Ballroom Dance Club at William and Mary
+school: Christopher Newport University = Ballroom Dance Society at CNU = CNU
+school: Virginia Tech = Ballroom Dance at Virginia Tech
+school: University of Virginia = Ballroom Dance Club at UVA
+school: University of Tennessee, Knoxville = UTK Ballroom = UTK Ballroom Dance = Ballroom Dance Team at UTK = 22-23 UTK Ballroom
+school: Ohio State University = DanceSport at OSU = dancesportosu
+school: University of Michigan = Michigan Ballroom Dance Team = University of Michigan Ballroom Dance Team = UMBDT = MBDT
+school: Michigan State University = MSUBDT
+school: University of Pittsburgh = Ballroom Dance Club at Pitt = Pitt Ballroom
+school: Carnegie Mellon University = Carnegie Mellon University Ballroom Dance Club
+school: Indiana University = Ballroom Dance Club at IU
+school: University of Illinois at Urbana-Champaign = Illini Dancesport
+school: University of Notre Dame = Notre Dame Ballroom Dance Club
+school: Miami University = Miami University Ballroom Dance = Miami University Ballroom Dance Club
+school: Kenyon College = Kenyon College Ballroom Dance Club
+school: College of Wooster = College of Wooster ballroom club
+school: Point Park University = Point Park Ballroom DanceSport Club
+school: University of Minnesota = UMN BDC
+school: University of Wisconsin-Madison = Badger Ballroom Dance Team
+school: Carleton College = Carleton College Ballroom and Latin Dance Team
+school: St. Olaf College = St Olaf Ballroom Team
+school: Luther College = Luther College Ballroom Swing
+school: Bemidji State University = Bemidji State Ballroom
+school: University of Nevada Las Vegas = UNLV = Rebel DanceSport
+school: Arizona State University = ASU = ASU Devil Dancesport = ASU Devil dance sport = Devil Dancesport
+school: University of Arizona = WildcatDancesport
+school: Southern Utah University = SUU Ballroom Dance Company = SUU Ballroom Company = SUU BDC = SUUBDC = Southern Utah University Ballroom Dance Company = Southern Utah University Ballroom Company = SUU ballroom dance company
+school: Utah Valley University = UVU
+school: University of California, Santa Barbara = Dancesport at UCSB
+school: University of Southern California = Usc
+school: University of Missouri = University of Missouri - Mizzou Ballroom Dance Club
+school: Ballroom Impact = Ballroom Impact Atlanta = Ballroom Impact of Atlanta

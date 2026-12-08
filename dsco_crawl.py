@@ -146,7 +146,7 @@ def opt_outs():
 # ---------------------------------------------------------------- names and schools
 # site/index.html has a copy of fold, clean_school and person_key; keep them in step.
 
-JUNK_SCHOOLS = {'', 'unaffiliated', 'na', 'n/a', 'none', 'unknown', 'tba', '-'}
+JUNK_SCHOOLS = {'', 'unaffiliated', 'na', 'n/a', 'none', 'unknown', 'unnamed', 'independent', 'tba', '-'}
 
 
 def fold(name):

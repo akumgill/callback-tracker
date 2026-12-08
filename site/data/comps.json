@@ -1,5 +1,15 @@
 [
  {
+  "key": "bce109",
+  "name": "32nd Annual OSU DanceSport Classic",
+  "date": "2023-09-30",
+  "site": "https://ballroomcompexpress.com/results.php?cid=109",
+  "source": "bce",
+  "place": "Columbus, OH",
+  "events": 55,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "upenn2023",
   "name": "UPenn Prelude 2023",
   "date": "2023-10-08",
@@ -8,11 +18,41 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce113",
+  "name": "Gamecock Invitational",
+  "date": "2023-10-14",
+  "site": "https://ballroomcompexpress.com/results.php?cid=113",
+  "source": "bce",
+  "place": "Columbia, SC",
+  "events": 34,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce83",
+  "name": "Cougar Classic 2023",
+  "date": "2023-10-28",
+  "site": "https://ballroomcompexpress.com/results.php?cid=83",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 70,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "vss2023",
   "name": "Vegas Scarlet Signature 2023",
   "date": "2023-11-04",
   "site": "https://dsco-vss2023.web.app",
   "events": 64,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce120",
+  "name": "Dances with Owls 2023",
+  "date": "2023-11-17",
+  "site": "https://ballroomcompexpress.com/results.php?cid=120",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 72,
   "fetched": "2026-12-07"
  },
  {
@@ -32,11 +72,71 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce125",
+  "name": "Bullfighters Ball",
+  "date": "2024-02-24",
+  "site": "https://ballroomcompexpress.com/results.php?cid=125",
+  "source": "bce",
+  "place": "Durham, NC",
+  "events": 36,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce110",
+  "name": "U Dance Fest",
+  "date": "2024-03-02",
+  "site": "https://ballroomcompexpress.com/results.php?cid=110",
+  "source": "bce",
+  "place": "St Paul, MN",
+  "events": 48,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "bam2024",
   "name": "BAM Jam 2024",
   "date": "2024-03-30",
   "site": "https://dsco-bam2024.web.app",
   "events": 57,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce124",
+  "name": "Austin Open 2024",
+  "date": "2024-04-05",
+  "site": "https://ballroomcompexpress.com/results.php?cid=124",
+  "source": "bce",
+  "place": "Austin, TX",
+  "events": 78,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce126",
+  "name": "Helluva Dance Comp 2024",
+  "date": "2024-04-13",
+  "site": "https://ballroomcompexpress.com/results.php?cid=126",
+  "source": "bce",
+  "place": "Atlanta, GA",
+  "events": 49,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce128",
+  "name": "Desert Challenge Intercollegiate Championships",
+  "date": "2024-04-26",
+  "site": "https://ballroomcompexpress.com/results.php?cid=128",
+  "source": "bce",
+  "place": "Las Vegas, NV",
+  "events": 67,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce147",
+  "name": "The 33rd Annual OSU DanceSport Classic",
+  "date": "2024-09-28",
+  "site": "https://ballroomcompexpress.com/results.php?cid=147",
+  "source": "bce",
+  "place": "Columbus, OH",
+  "events": 56,
   "fetched": "2026-12-07"
  },
  {
@@ -56,11 +156,71 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce141",
+  "name": "Bullfighters Ball",
+  "date": "2024-10-19",
+  "site": "https://ballroomcompexpress.com/results.php?cid=141",
+  "source": "bce",
+  "place": "Durham, NC",
+  "events": 38,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce156",
+  "name": "Dances with Owls 2024",
+  "date": "2024-10-25",
+  "site": "https://ballroomcompexpress.com/results.php?cid=156",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 69,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce133",
+  "name": "MN Ballroom Blast",
+  "date": "2024-10-26",
+  "site": "https://ballroomcompexpress.com/results.php?cid=133",
+  "source": "bce",
+  "place": "Minneapolis , MN",
+  "events": 38,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce152",
+  "name": "Gamecock Invitational 2024",
+  "date": "2024-10-26",
+  "site": "https://ballroomcompexpress.com/results.php?cid=152",
+  "source": "bce",
+  "place": "Columbia, SC",
+  "events": 29,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "vss24",
   "name": "Vegas Scarlet Signature",
   "date": "2024-11-16",
   "site": "https://vss2024.web.app",
   "events": 74,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce145",
+  "name": "Cougar Classic 2024",
+  "date": "2024-11-16",
+  "site": "https://ballroomcompexpress.com/results.php?cid=145",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 76,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce154",
+  "name": "Atlanta DanceSport Cup 2025",
+  "date": "2025-01-25",
+  "site": "https://ballroomcompexpress.com/results.php?cid=154",
+  "source": "bce",
+  "place": "Atlanta, GA",
+  "events": 4,
   "fetched": "2026-12-07"
  },
  {
@@ -96,6 +256,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce162",
+  "name": "U Dance Fest",
+  "date": "2025-03-01",
+  "site": "https://ballroomcompexpress.com/results.php?cid=162",
+  "source": "bce",
+  "place": "St Paul, MN",
+  "events": 48,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "bing25",
   "name": "Binghamton Ballroom Dance Revolution 2025",
   "date": "2025-03-22",
@@ -120,11 +290,41 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce166",
+  "name": "Austin Open 2025",
+  "date": "2025-04-11",
+  "site": "https://ballroomcompexpress.com/results.php?cid=166",
+  "source": "bce",
+  "place": "Austin, TX",
+  "events": 87,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce169",
+  "name": "Helluva Dance Comp 2025",
+  "date": "2025-04-12",
+  "site": "https://ballroomcompexpress.com/results.php?cid=169",
+  "source": "bce",
+  "place": "Atlanta, GA",
+  "events": 61,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "berkeley25",
   "name": "Berkeley Classic 2025",
   "date": "2025-05-03",
   "site": "https://dsco-berkeley25.web.app",
   "events": 135,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce189",
+  "name": "Rock n Roll Tide",
+  "date": "2025-09-27",
+  "site": "https://ballroomcompexpress.com/results.php?cid=189",
+  "source": "bce",
+  "place": "Tuscaloosa, AL",
+  "events": 43,
   "fetched": "2026-12-07"
  },
  {
@@ -144,6 +344,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce183",
+  "name": "Gamecock Invitational",
+  "date": "2025-10-18",
+  "site": "https://ballroomcompexpress.com/results.php?cid=183",
+  "source": "bce",
+  "place": "Columbia, SC",
+  "events": 42,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "harvard25",
   "name": "Harvard Beginners 2025",
   "date": "2025-10-19",
@@ -157,6 +367,26 @@
   "date": "2025-10-25",
   "site": "https://dsco-rdf25.web.app",
   "events": 54,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce195",
+  "name": "MN Ballroom Blast",
+  "date": "2025-10-25",
+  "site": "https://ballroomcompexpress.com/results.php?cid=195",
+  "source": "bce",
+  "place": "Minneapolis, MN",
+  "events": 37,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce199",
+  "name": "Cougar Classics",
+  "date": "2025-10-25",
+  "site": "https://ballroomcompexpress.com/results.php?cid=199",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 70,
   "fetched": "2026-12-07"
  },
  {
@@ -176,6 +406,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce179",
+  "name": "Dances with Owls 2025",
+  "date": "2025-11-14",
+  "site": "https://ballroomcompexpress.com/results.php?cid=179",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 85,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "tufts25",
   "name": "Tufts Ballroom Competition 2025",
   "date": "2025-11-23",
@@ -189,6 +429,16 @@
   "date": "2025-12-07",
   "site": "https://dsco-princeton25.web.app",
   "events": 48,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce208",
+  "name": "34th Annual OSU DanceSport Classic",
+  "date": "2026-01-31",
+  "site": "https://ballroomcompexpress.com/results.php?cid=208",
+  "source": "bce",
+  "place": "Columbus, OH",
+  "events": 55,
   "fetched": "2026-12-07"
  },
  {
@@ -224,11 +474,31 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce214",
+  "name": "UVU Dancesport Festival 2026",
+  "date": "2026-03-06",
+  "site": "https://ballroomcompexpress.com/results.php?cid=214",
+  "source": "bce",
+  "place": "Orem, UT",
+  "events": 5,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "rutgers26",
   "name": "Rutgers Ballroom Competition 2026",
   "date": "2026-03-07",
   "site": "https://dsco-rutgers26.web.app",
   "events": 52,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce194",
+  "name": "U Dance Fest",
+  "date": "2026-03-07",
+  "site": "https://ballroomcompexpress.com/results.php?cid=194",
+  "source": "bce",
+  "place": "St Paul, MN",
+  "events": 46,
   "fetched": "2026-12-07"
  },
  {
@@ -248,6 +518,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce213",
+  "name": "Austin Open 2026",
+  "date": "2026-04-10",
+  "site": "https://ballroomcompexpress.com/results.php?cid=213",
+  "source": "bce",
+  "place": "Austin, TX",
+  "events": 87,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "bamjam26",
   "name": "BAM Jam 2026",
   "date": "2026-04-11",
@@ -256,11 +536,51 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce212",
+  "name": "Helluva Dance Comp 2026",
+  "date": "2026-04-11",
+  "site": "https://ballroomcompexpress.com/results.php?cid=212",
+  "source": "bce",
+  "place": "Atlanta, GA",
+  "events": 50,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "northeastern26",
   "name": "Northeastern Ballroom Classic 2026",
   "date": "2026-04-12",
   "site": "https://dsco-northeastern26.web.app",
   "events": 46,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce207",
+  "name": "Desert Challenge Intercollegiate and Youth Competition",
+  "date": "2026-04-24",
+  "site": "https://ballroomcompexpress.com/results.php?cid=207",
+  "source": "bce",
+  "place": "Las Vegas, NV",
+  "events": 71,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce232",
+  "name": "Rock N Roll Tide",
+  "date": "2026-09-12",
+  "site": "https://ballroomcompexpress.com/results.php?cid=232",
+  "source": "bce",
+  "place": "Tuscaloosa, AL",
+  "events": 36,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce219",
+  "name": "Gamecock Invitational 2026",
+  "date": "2026-10-03",
+  "site": "https://ballroomcompexpress.com/results.php?cid=219",
+  "source": "bce",
+  "place": "Columbia, SC",
+  "events": 49,
   "fetched": "2026-12-07"
  },
  {
@@ -280,6 +600,16 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce215",
+  "name": "35th Annual OSU DanceSport Classic",
+  "date": "2026-10-23",
+  "site": "https://ballroomcompexpress.com/results.php?cid=215",
+  "source": "bce",
+  "place": "Columbus, OH",
+  "events": 46,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "harvard26",
   "name": "Harvard Invitational 2026",
   "date": "2026-10-24",
@@ -288,11 +618,31 @@
   "fetched": "2026-12-07"
  },
  {
+  "key": "bce234",
+  "name": "MN Ballroom Blast",
+  "date": "2026-10-31",
+  "site": "https://ballroomcompexpress.com/results.php?cid=234",
+  "source": "bce",
+  "place": "Minneapolis, MN",
+  "events": 39,
+  "fetched": "2026-12-07"
+ },
+ {
   "key": "umass26",
   "name": "UMass Minuteman Dancesport Classic 2026",
   "date": "2026-11-07",
   "site": "https://dsco-umass26.web.app",
   "events": 47,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce243",
+  "name": "Cougar Classic",
+  "date": "2026-11-07",
+  "site": "https://ballroomcompexpress.com/results.php?cid=243",
+  "source": "bce",
+  "place": "Houston, TX",
+  "events": 72,
   "fetched": "2026-12-07"
  },
  {
@@ -311,6 +661,16 @@
   "date": "2026-11-21",
   "site": "https://dsco-tufts26.web.app",
   "events": 50,
+  "fetched": "2026-12-07"
+ },
+ {
+  "key": "bce246",
+  "name": "Chesapeake Challenge",
+  "date": "2026-11-21",
+  "site": "https://ballroomcompexpress.com/results.php?cid=246",
+  "source": "bce",
+  "place": "Williamsburg, VA",
+  "events": 39,
   "fetched": "2026-12-07"
  },
  {
